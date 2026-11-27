@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: flatmate-house
+    runtime: python
+    plan: starter
+    buildCommand: python -m py_compile server.py
+    startCommand: python server.py
+    healthCheckPath: /api/health
+    disk:
+      name: flatmate-data
+      mountPath: /opt/render/project/src/storage
+      sizeGB: 1
+    envVars:
+      - key: FLATMATE_DB_PATH
+        value: /opt/render/project/src/storage/flatmates.db
+      - key: FLATMATE_ADMIN_PASSWORD
+        sync: false
